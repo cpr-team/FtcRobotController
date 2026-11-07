@@ -397,10 +397,33 @@ public abstract class AutoFunctionsLinear extends LinearOpMode {
     }
 
     protected void shoot2() {
-        telemetry.addData("In Do Shoot", true);
-        telemetry.update();
+        try {
+            telemetry.addData("In Do Shoot", true);
+            telemetry.update();
+            front_left.setPower(0);
+            front_right.setPower(0);
+            back_left.setPower(0);
+            back_right.setPower(0);
+            shooter.setVelocity(1500);
 
-        shoot2Done = true;
+            while (shooter.getVelocity() < 1450) {
+                telemetry.addData("In Do Shoot", true);
+                telemetry.update();
+            }
+
+            intake.setPower(1);
+            intake2.setPower(-1);
+
+            Thread.sleep(4000);
+            shooter.setVelocity(0);
+            intake.setPower(0);
+            intake2.setPower(0);
+            shoot2Done = true;
+        }
+        catch(Exception e) {
+            telemetry.addLine("Exception");
+            telemetry.update();
+        }
     }
     protected void shoot() {
         if (intakeMode){

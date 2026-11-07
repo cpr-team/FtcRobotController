@@ -47,7 +47,7 @@ public class MainTeleop extends AutoFunctionsLinear {
             telemetry.update();
             float left_x = -gamepad1.left_stick_x;
             float left_y = gamepad1.left_stick_y;
-            float right_x = gamepad1.right_stick_x;
+            float right_x = -gamepad1.right_stick_x;
 
             float max = Math.max(Math.abs(left_y)+Math.abs(left_x)+Math.abs(right_x),1.0f);
 
@@ -68,9 +68,11 @@ public class MainTeleop extends AutoFunctionsLinear {
                 intake.setPower(-1);
             }
             else if (gamepad1.right_trigger > .5f) {
-                intake2.setPower(-1);
-                intake.setPower(1);
-                shooter.setVelocity(1700);
+                if (shooter.getVelocity() > 1450) {
+                    intake2.setPower(-1);
+                    intake.setPower(1);
+                }
+                shooter.setVelocity(1500);
             }
             else {
                 stopIntake();

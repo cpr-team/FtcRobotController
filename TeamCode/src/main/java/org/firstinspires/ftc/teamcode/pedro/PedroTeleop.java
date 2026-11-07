@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
-@TeleOp(name = "Example TeleOp")
+@TeleOp(name = "Field centric Teleop")
 public class PedroTeleop extends OpMode {
     private Follower follower;
     @Override

@@ -24,11 +24,11 @@ public class PedroAutoRed extends AutoFunctionsLinear {
 
     private final Pose start = poseFactory.of(132.83709449929478, 40.930183356840615, 90);
     private final Pose path1 = poseFactory.of(109.68617771509167, 118.02609308885756, 90);
-    private final Pose path2 = poseFactory.of(85.11953455571225, 118.18692700987307, 90);
-    private final Pose path3 = poseFactory.of(79.73095909732017, 22.390029971791254, -90);
-    private final Pose path4 = poseFactory.of(85.11953455571225, 118.18692700987307, 90);
-    private final Pose path5 = poseFactory.of(109.68617771509167, 118.02609308885756, 90);
-    private final Pose path6 = poseFactory.of(132.83709449929478, 40.930183356840615, 90);
+    private final Pose path2 = poseFactory.of(85.11953455571225, 118.18692700987307, -90);
+    private final Pose path3 = poseFactory.of(79.73095909732017, 22.390029971791254, 90);
+    private final Pose path4 = poseFactory.of(85.11953455571225, 118.18692700987307, -90);
+    private final Pose path5 = poseFactory.of(109.68617771509167, 118.02609308885756, -90);
+    private final Pose path6 = poseFactory.of(132.83709449929478, 40.930183356840615, -90);
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
