@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
-import static com.pedropathing.api.Paths.*;
+import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -9,35 +9,42 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "SpeedTest", group = "Autonomous")
-public class SpeedTest extends LinearOpMode {
+@Autonomous(name = "PedroTestingAuto", group = "Autonomous")
+public class PedroTestingAuto extends AutoFunctionsLinear {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(11.6406, 12.4609, 90);
-    private final Pose path1 = poseFactory.of(128.613, 12.9522, 0);
-    private final Pose point2 = poseFactory.of(129.3275, 70.7993, 90);
+    private final Pose start = poseFactory.of(131.2737, 34.7801, 180);
+    private final Pose path1 = poseFactory.of(21.8615, 28.0384, 180);
+    private final Pose point2Start = poseFactory.of(21.8615, 28.0384, 90);
+    private final Pose point2 = poseFactory.of(22.6353, 118.8212, 90);
+    private final Pose point3Start = poseFactory.of(22.6353, 118.8212, 90);
+    private final Pose point3 = poseFactory.of(119.4085, 118.6853, 270);
+    private final Pose point4Start = poseFactory.of(119.4085, 118.6853, 270);
+    private final Pose point4 = poseFactory.of(130.5985, 34.7241, 180);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                follow(follower, path2())
+                follow(follower, path2()),
+                follow(follower, path3()),
+                follow(follower, path4())
         );
     }
 
     @Override
-    public void runOpMode() {
+    public void runOpMode() throws InterruptedException {
+        super.runOpMode();
+
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
@@ -64,10 +71,18 @@ public class SpeedTest extends LinearOpMode {
     }
 
     public Path path1() {
-        return line(start, path1).constant(path1);
+        return Paths.line(start, path1).linear(start, path1);
     }
 
     public Path path2() {
-        return line(path1, point2).constant(point2);
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
+    }
+
+    public Path path3() {
+        return Paths.line(point3Start, point3).linear(point3Start, point3);
+    }
+
+    public Path path4() {
+        return Paths.line(point4Start, point4).linear(point4Start, point4);
     }
 }

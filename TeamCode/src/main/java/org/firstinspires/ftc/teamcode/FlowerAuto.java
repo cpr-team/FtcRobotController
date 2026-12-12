@@ -1,6 +1,8 @@
+
 package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.api.Paths.*;
+import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -17,37 +19,40 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "JustinAuto", group = "Autonomous")
-public class JustinAuto extends LinearOpMode {
+@Autonomous(name = "FlowerAuto", group = "Autonomous")
+public class FlowerAuto extends AutoFunctionsLinear {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(131.4667, 35.0696, 180);
-    private final Pose path1Start = poseFactory.of(131.4667, 35.0696, 180);
-    private final Pose path1 = poseFactory.of(24.0087, 35.1797, 180);
-    private final Pose point2Start = poseFactory.of(24.0087, 35.1797, 90);
-    private final Pose point2 = poseFactory.of(22.7572, 118.5703, 90);
-    private final Pose point3Start = poseFactory.of(22.7572, 118.5703, 0);
-    private final Pose point3 = poseFactory.of(110.4014, 118.6971, 0);
-    private final Pose point4Start = poseFactory.of(110.4014, 118.6971, -90);
-    private final Pose point4 = poseFactory.of(110.9406, 35.0529, -90);
-    private final Pose point5 = poseFactory.of(131.5638, 35.0362, 179.9537);
-
+    private final Pose start = poseFactory.of(131.9975, 116.809, 180);
+    private final Pose point1 = poseFactory.of(115, 125.7442, 230);
+    private final Pose point2 = poseFactory.of(116.0226, 95, 0);
+    private final Pose point3 = poseFactory.of(130.1364, 95, 0);
+    private final Pose point5 = poseFactory.of(127, 23, 0);
+    private final Pose point6 = poseFactory.of(114, 15.1748, -230);
+    private final Pose point7 = poseFactory.of(127.9684, 22.3475, -152.8195);
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
+                //assistedaim(),
                 follow(follower, path2()),
                 follow(follower, path3()),
                 follow(follower, path4()),
-                follow(follower, path5())
+                follow(follower, path5()),
+                follow(follower, path6()),
+                follow(follower, path7())
         );
     }
-
+    private Command assistedaim() {
+        return Command.build().setExecute(this::AssistedAim).setDone(() -> assistedaimDone);
+    }
     @Override
-    public void runOpMode() {
+    public void runOpMode() throws InterruptedException {
+        super.runOpMode();
+
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
@@ -73,23 +78,32 @@ public class JustinAuto extends LinearOpMode {
         }
     }
 
+
     public Path path1() {
-        return line(path1Start, path1).linear(path1Start, path1);
+        return Paths.line(start, point1).linear(start, point1);
     }
 
     public Path path2() {
-        return line(point2Start, point2).linear(point2Start, point2);
+        return Paths.line(point1, point2).linear(point1, point2);
     }
 
     public Path path3() {
-        return line(point3Start, point3).linear(point3Start, point3);
+        return Paths.line(point2, point3).linear(point2, point3);
     }
 
     public Path path4() {
-        return line(point4Start, point4).linear(point4Start, point4);
+        return Paths.line(point3, point2).linear(point3, point2);
     }
 
     public Path path5() {
-        return line(point4, point5).reverseTangent();
+        return Paths.line(point2, point5).linear(point2, point5);
+    }
+
+    public Path path6() {
+        return Paths.line(point5, point6).linear(point5, point6);
+    }
+
+    public Path path7() {
+        return Paths.line(point6, point7).reverseTangent();
     }
 }

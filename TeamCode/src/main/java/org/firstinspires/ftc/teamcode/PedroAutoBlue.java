@@ -22,12 +22,20 @@ public class PedroAutoBlue extends AutoFunctionsLinear {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(133.20374370292015, 31.52300685872812 , 180);
-    private final Pose path1 = poseFactory.of(129.83, 11.63, 140);
-    private final Pose path2 = poseFactory.of(103.2, 25.75, 90);
-    private final Pose path3 = poseFactory.of(102.42, 117.13, 220);
-    private final Pose path4 = poseFactory.of(124.25, 125.34, 220);
-    private final Pose path5 = poseFactory.of(120.87, 102.78, 220);
+//    private final Pose start = poseFactory.of(133.20374370292015, 31.52300685872812 , 180);
+//    private final Pose path1 = poseFactory.of(127.94, 7.62, 140);
+//    private final Pose path2 = poseFactory.of(103.2, 25.75, 90);
+//    private final Pose path3 = poseFactory.of(111.95, 120.14, 220);
+//    private final Pose path4 = poseFactory.of(124.25, 125.34, 220);
+//    private final Pose path5 = poseFactory.of(120.87, 102.78, 220);
+
+    private final Pose start = poseFactory.of(133.2037, 118.136, 180);
+    private final Pose path1 = poseFactory.of(122.5883, 123.8193, 225);
+
+    private final Pose path2 = poseFactory.of(122.9643, 18.1254, 150);
+
+
+    private final Pose path3 = poseFactory.of(132.72, 19.1374, 180);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -47,7 +55,7 @@ public class PedroAutoBlue extends AutoFunctionsLinear {
 
             return sequential(
                     doShoot2(),
-                    follow(follower, start1())
+                    follow(follower, path4())
 
 
             );
@@ -55,11 +63,8 @@ public class PedroAutoBlue extends AutoFunctionsLinear {
         else {
             return sequential(
                     follow(follower, path2()),
-                    follow(follower, path3()),
-                    follow(follower, path4()),
                     doShoot2(),
-                    follow(follower, path5()),
-                    follow(follower,path6())
+                    follow(follower, path3())
             );
         }
     }
@@ -81,7 +86,7 @@ public class PedroAutoBlue extends AutoFunctionsLinear {
         follower.update();
 
         waitForStart();
-
+        intakeHold.setPosition(0);
         schedule(autoRoutine());
         boolean finished = false;
         while (opModeIsActive()) {
@@ -112,6 +117,7 @@ public class PedroAutoBlue extends AutoFunctionsLinear {
     public Path path3(){
         return line(path2, path3).linear(path2,path3);
     }
+    public Path path4(){return line(path1,path3).linear(path1,path3);}
 //    public Path path1reverse(){
 //        return line(path1,start).linear(path1,start);
 //    }
@@ -127,18 +133,7 @@ public class PedroAutoBlue extends AutoFunctionsLinear {
 //    public Path reverse2(){
 //        return line(path5,path6).linear(path5,path6);
 //    }
-    public Path path4(){
-        return line(path3,path4).linear(path3,path4);
-    }
-    public Path path5(){
-        return line(path4,path5).linear(path4,path3);
-    }
-    public Path path6(){
-        return line(path5,start).linear(path3,start);
-    }
-    public Path start1(){
-        return line(path1,start).linear(path1,start);
-    }
+
 
 
 }

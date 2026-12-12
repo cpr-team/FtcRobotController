@@ -41,9 +41,6 @@ public class MainTeleop extends AutoFunctionsLinear {
         waitForStart();
 
         while (opModeIsActive()) {
-
-
-
             telemetry.update();
             float left_x = -gamepad1.left_stick_x;
             float left_y = gamepad1.left_stick_y;
@@ -58,26 +55,31 @@ public class MainTeleop extends AutoFunctionsLinear {
             drive(bl_drive, br_drive, fl_drive, fr_drive);
 
             if (gamepad1.right_bumper){
-                startIntake();
+                shooter.setPower(-1);
             }
             else if (gamepad1.b) {
                 reverseIntake();
             }
             else if (gamepad1.left_bumper) {
-                intake2.setPower(1);
-                intake.setPower(-1);
+                //intake2.setPower(-1);
+                intake.setPower(1);
             }
             else if (gamepad1.right_trigger > .5f) {
-                if (shooter.getVelocity() > 1450) {
+                if (shooter.getVelocity() > 890) {
                     intake2.setPower(-1);
                     intake.setPower(1);
                 }
-                shooter.setVelocity(1500);
+                shooter.setVelocity(900);
+                shooter2.setVelocity(-900);
+            }
+            else if(gamepad1.x){
+                    assistedShoot();
             }
             else {
                 stopIntake();
                 shooter.setVelocity(0);
                 intake2.setPower(0);
+                shooter2.setVelocity(0);
             }
 
 //            if(gamepad1.left_bumper){

@@ -293,12 +293,12 @@ public abstract class PracticeAFL extends LinearOpMode {
 //        }
 
             if(result.getTx() > 0){
-                drive(-1f,1f,-1f,1f);
+                drive(1f,-1f,1f,-1f);
 
 
             }
             else{
-                drive(1f,-1f,1f,-1f);
+                drive(-1f,1f,-1f,1f);
 
 
             }

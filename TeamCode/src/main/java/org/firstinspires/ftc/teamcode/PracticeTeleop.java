@@ -144,7 +144,7 @@ public class PracticeTeleop extends PracticeAFL {
 //      set shooter on and off
 
             if (gamepad1.x){
-             //   shooter_motor.setPower(0.75f);
+             assistedShoot();
 //
             }
             else {
